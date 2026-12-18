@@ -1,33 +1,23 @@
-import React from "react";
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios"; // Make sure axios is installed
-import { logout } from "../../services/authService"; // Ensure this service exists
 
-const LogoutButton = ({ setIsAuthenticated }) => {
+import Loader from "../../components/common/Loader";
+import { logout } from "../../services/authService";
+
+function Logout() {
   const navigate = useNavigate();
 
-  const handleLogout = async () => {
-    try {
-      await logout();
-    } catch (error) {
-      console.error(
-        "Server logout failed, proceeding with local cleanup:",
-        error,
-      );
-    } finally {
-      // Clear client-side storage
-      localStorage.removeItem("authToken");
-      sessionStorage.clear();
+  useEffect(() => {
+    // JWTs are stateless: discarding the token is what logs the user out.
+    logout()
+      .catch((error) => console.error("Server logout failed:", error))
+      .finally(() => {
+        sessionStorage.clear();
+        navigate("/login", { replace: true });
+      });
+  }, [navigate]);
 
-      // Reset application authentication state
-      setIsAuthenticated(false);
+  return <Loader />;
+}
 
-      // Redirect back to login page
-      navigate("/register", { replace: true });
-    }
-  };
-
-  return <button onClick={handleLogout}>Log Out</button>;
-};
-
-export default LogoutButton;
+export default Logout;

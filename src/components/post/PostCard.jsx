@@ -104,13 +104,11 @@ function PostCard({ post, refreshFeed }) {
   const handleShare = async () => {
     const postUrl = `${window.location.origin}/posts/${post.id}`;
 
+    setSharing(true);
+
     try {
       const response = await sharePost(post.id);
-      const updatedPost = response.data.data;
-
-      if (onPostUpdate) {
-        onPostUpdate(updatedPost);
-      }
+      setShareCount(response.data.data?.shareCount ?? shareCount + 1);
 
       if (navigator.share) {
         await navigator.share({
@@ -128,6 +126,8 @@ function PostCard({ post, refreshFeed }) {
 
       console.error("Sharing failed:", error);
       alert("Unable to share this post. Please try again.");
+    } finally {
+      setSharing(false);
     }
   };
 

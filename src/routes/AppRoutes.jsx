@@ -1,38 +1,47 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route, Outlet } from "react-router-dom";
 
 import Navbar from "../components/layout/Navbar";
 
-import Login from "../pages/Login/Login";
-import Register from "../pages/Register/Register";
-import Otp from "../pages/Otp/Otp";
-import Home from "../pages/Home/Home";
-import Profile from "../pages/Profile/Profile";
-import EditProfile from "../pages/EditProfile/EditProfile";
-import CreatePost from "../pages/AddPost/CreatePost";
-import EditPost from "../pages/EditPost/EditPost";
-import UserProfile from "../pages/UserProfile/UserProfile";
-import Suggestions from "../pages/Suggestions/Suggestions";
-import Followers from "../pages/Followers/Followers";
-import Following from "../pages/Following/Following";
-import Prime from "../pages/Payment/Prime";
-import SearchUsers from "../pages/SearchUsers/SearchUsers";
-import NotFound from "../pages/NotFound/NotFound";
-import Notifications from "../pages/Notifications/Notifications";
-import Bookmarks from "../pages/Bookmarks/Bookmarks";
 
 import ProtectedRoute from "../components/auth/ProtectedRoute";
+import Loader from "../components/common/Loader";
+
+// Each page is downloaded only when first visited
+const Login = lazy(() => import("../pages/Login/Login"));
+const Register = lazy(() => import("../pages/Register/Register"));
+const Otp = lazy(() => import("../pages/Otp/Otp"));
+const Home = lazy(() => import("../pages/Home/Home"));
+const Profile = lazy(() => import("../pages/Profile/Profile"));
+const EditProfile = lazy(() => import("../pages/EditProfile/EditProfile"));
+const CreatePost = lazy(() => import("../pages/AddPost/CreatePost"));
+const EditPost = lazy(() => import("../pages/EditPost/EditPost"));
+const UserProfile = lazy(() => import("../pages/UserProfile/UserProfile"));
+const Suggestions = lazy(() => import("../pages/Suggestions/Suggestions"));
+const Followers = lazy(() => import("../pages/Followers/Followers"));
+const Following = lazy(() => import("../pages/Following/Following"));
+const Prime = lazy(() => import("../pages/Payment/Prime"));
+const SearchUsers = lazy(() => import("../pages/SearchUsers/SearchUsers"));
+const NotFound = lazy(() => import("../pages/NotFound/NotFound"));
+const Notifications = lazy(() => import("../pages/Notifications/Notifications"));
+const Bookmarks = lazy(() => import("../pages/Bookmarks/Bookmarks"));
+const PostDetail = lazy(() => import("../pages/PostDetail/PostDetail"));
+const Logout = lazy(() => import("../pages/Logout/Logout"));
 
 function ProtectedLayout() {
   return (
     <ProtectedRoute>
       <Navbar />
-      <Outlet />
+      <Suspense fallback={<Loader />}>
+        <Outlet />
+      </Suspense>
     </ProtectedRoute>
   );
 }
 
 function AppRoutes() {
   return (
+    <Suspense fallback={<Loader />}>
     <Routes>
       {/* ================= PUBLIC ROUTES ================= */}
 
@@ -54,6 +63,10 @@ function AppRoutes() {
         <Route path="/edit-profile" element={<EditProfile />} />
 
         <Route path="/create-post" element={<CreatePost />} />
+
+        <Route path="/posts/:id" element={<PostDetail />} />
+
+        <Route path="/logout" element={<Logout />} />
 
         <Route path="/posts/edit/:id" element={<EditPost />} />
 
@@ -78,6 +91,7 @@ function AppRoutes() {
 
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </Suspense>
   );
 }
 

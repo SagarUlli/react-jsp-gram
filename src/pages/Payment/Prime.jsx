@@ -1,3 +1,4 @@
+import { toast } from "react-toastify";
 import { createOrder, verifyPayment } from "../../services/paymentService";
 
 function Prime() {
@@ -19,7 +20,7 @@ function Prime() {
     const loaded = await loadRazorpay();
 
     if (!loaded) {
-      toast.success("Unable to load Razorpay.");
+      toast.error("Unable to load Razorpay.");
       return;
     }
 
@@ -41,13 +42,19 @@ function Prime() {
       description: "Prime Membership",
 
       handler: async function (response) {
-        await verifyPayment({
+        const result = await verifyPayment({
           razorpayOrderId: response.razorpay_order_id,
 
           razorpayPaymentId: response.razorpay_payment_id,
 
           razorpaySignature: response.razorpay_signature,
         });
+
+        // The API reports failures as success: false
+        if (!result.data.success) {
+          toast.error(result.data.message);
+          return;
+        }
 
         toast.success("Payment Successful");
 
