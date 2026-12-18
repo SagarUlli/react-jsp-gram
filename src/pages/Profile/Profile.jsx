@@ -158,7 +158,7 @@ function Profile() {
                 onClick={async () => {
                   try {
                     await navigator.clipboard.writeText(
-                      window.location.origin + "/profile"
+                      `${window.location.origin}/users/${user.id}`
                     );
                     alert("Profile link copied!");
                   } catch (err) {

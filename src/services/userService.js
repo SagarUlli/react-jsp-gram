@@ -33,7 +33,7 @@ export const updateProfile = (formData) => {
 };
 
 export const getUserProfile = (id) => {
-  return api.get(`/users/${id}`);
+  return api.get(`/profile/${id}`);
 };
 
 export const followUser = (id) => {

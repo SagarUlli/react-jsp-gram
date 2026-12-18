@@ -21,7 +21,7 @@ export const unlikePost = (id) => {
 };
 
 export const getComments = (id) => {
-  return api.get(`/comments/${id}/comments`);
+  return api.get(`/comments/${id}`);
 };
 
 export const addComment = (id, data) => {

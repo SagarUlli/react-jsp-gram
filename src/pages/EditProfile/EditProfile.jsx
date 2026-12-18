@@ -26,10 +26,6 @@ function EditProfile() {
       try {
         const response = await getProfile();
 
-        console.log("Full profile response:", response);
-        console.log("Response data:", response.data);
-        console.log("Response data.data:", response.data?.data);
-
         const user =
           response.data?.data?.user ??
           response.data?.data ??
